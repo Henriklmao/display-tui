@@ -46,9 +46,11 @@ jobs:
         run: cargo appimage
 
       - name: Rename AppImage with Tag
+        env:
+          REF_NAME: ${{ github.ref_name }}
         run: |
           cd target/appimage
-          mv display-tui.AppImage display-tui-${{ github.ref_name }}.AppImage
+          mv display-tui.AppImage "display-tui-$REF_NAME.AppImage"
 
       - name: Create Release and Upload AppImage
         uses: softprops/action-gh-release@v3

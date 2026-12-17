@@ -12,13 +12,15 @@ jobs:
   aur-publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Generate PKGBUILD
-        run: bash ./generate-pkgbuild.bash "${{ github.ref_name }}"
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: bash ./generate-pkgbuild.bash "$REF_NAME"
 
       - name: Publish AUR package
-        uses: KSXGitHub/github-actions-deploy-aur@v4.2.0
+        uses: KSXGitHub/github-actions-deploy-aur@084b0d9b15415bf9cdb65d44dad1efe37a354050 # v4.2.0
         with:
           pkgname: display-tui
           pkgbuild: ./PKGBUILD
@@ -31,13 +33,15 @@ jobs:
   aur-publish-bin:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Generate PKGBUILD for pre-built binary
-        run: bash ./generate-pkgbuild-bin.bash "${{ github.ref_name }}"
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: bash ./generate-pkgbuild-bin.bash "$REF_NAME"
 
       - name: Publish AUR package (bin)
-        uses: KSXGitHub/github-actions-deploy-aur@v4.2.0
+        uses: KSXGitHub/github-actions-deploy-aur@084b0d9b15415bf9cdb65d44dad1efe37a354050 # v4.2.0
         with:
           pkgname: display-tui-bin
           pkgbuild: ./PKGBUILD

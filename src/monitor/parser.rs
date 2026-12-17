@@ -409,6 +409,28 @@ mod tests {
     }
 
     #[test]
+    fn disabled_monitor_with_active_workspace_without_id_is_tolerated() {
+        let mut active = base();
+        active["name"] = json!("DP-1");
+        active["activeWorkspace"] = json!({ "id": 1, "name": "1" });
+
+        let mut disabled = base();
+        disabled["name"] = json!("DP-3");
+        disabled["disabled"] = json!(true);
+        disabled["width"] = json!(0);
+        disabled["height"] = json!(0);
+        disabled["refreshRate"] = json!(60.0);
+        disabled["activeWorkspace"] = json!({ "address": "", "type": "", "name": "" });
+
+        let monitors = Monitor::parse_hyprctl_output(&json!([active, disabled]).to_string());
+
+        assert_eq!(monitors.len(), 2);
+        assert_eq!(monitors[0].workspace, Some(1));
+        assert_eq!(monitors[1].workspace, None);
+        assert!(!monitors[1].enabled);
+    }
+
+    #[test]
     fn malformed_json_yields_no_monitors() {
         assert!(Monitor::parse_hyprctl_output("").is_empty());
         assert!(Monitor::parse_hyprctl_output("not json at all").is_empty());

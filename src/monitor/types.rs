@@ -83,7 +83,9 @@ pub(crate) struct HyprMonitor {
 // Workspace info from hyprctl JSON output.
 #[derive(Debug, Deserialize)]
 pub(crate) struct HyprWorkspace {
+    #[serde(default)]
     pub id: i32,
+    #[serde(default)]
     #[allow(dead_code)]
     pub name: String,
 }
